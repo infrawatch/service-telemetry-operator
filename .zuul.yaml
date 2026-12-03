@@ -103,7 +103,7 @@
     parent: stf-base
     abstract: true
     description: |
-      Deploy stf using the nightly bundles
+      Deploy STF using the nightly bundles
     vars:
       scenario: "nightly_bundles"
 

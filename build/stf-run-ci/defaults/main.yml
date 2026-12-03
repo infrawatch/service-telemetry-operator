@@ -77,7 +77,7 @@ sg_core_repository: https://github.com/infrawatch/sg-core
 sg_bridge_repository: https://github.com/infrawatch/sg-bridge
 prometheus_webhook_snmp_repository: https://github.com/infrawatch/prometheus-webhook-snmp
 
-base_dir: ''
+base_dir: ""
 
 clone_repos: true
 setup_bundle_registry_auth: true

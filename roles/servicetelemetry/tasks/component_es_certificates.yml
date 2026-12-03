@@ -8,6 +8,7 @@
         name: '{{ ansible_operator_meta.namespace }}-selfsigned'
         namespace: '{{ ansible_operator_meta.namespace }}'
       spec:
+        duration: '{{ certificate_duration }}'
         selfSigned: {}
 
 - name: Create CA certificate
@@ -35,6 +36,7 @@
         name: '{{ ansible_operator_meta.namespace }}-ca'
         namespace: '{{ ansible_operator_meta.namespace }}'
       spec:
+        duration: '{{ certificate_duration }}'
         ca:
           secretName: '{{ ansible_operator_meta.namespace }}-ca'
 

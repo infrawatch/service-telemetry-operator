@@ -13,6 +13,7 @@
           name: "{{ ansible_operator_meta.name }}-interconnect-selfsigned"
           namespace: "{{ ansible_operator_meta.namespace }}"
         spec:
+          duration: '{{ certificate_duration }}'
           selfSigned: {}
 
   - name: Create self-signed interconnect certificate
@@ -43,6 +44,7 @@
           name: "{{ ansible_operator_meta.name }}-interconnect-ca"
           namespace: "{{ ansible_operator_meta.namespace }}"
         spec:
+          duration: '{{ certificate_duration }}'
           ca:
             secretName: "{{ ansible_operator_meta.name }}-interconnect-selfsigned"
 
@@ -91,6 +93,7 @@
           name: "{{ ansible_operator_meta.name }}-interconnect-inter-router-ca"
           namespace: "{{ ansible_operator_meta.namespace }}"
         spec:
+          duration: '{{ certificate_duration }}'
           ca:
             secretName: "{{ ansible_operator_meta.name }}-interconnect-inter-router-ca"
 

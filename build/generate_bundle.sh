@@ -67,7 +67,8 @@ copy_extra_metadata() {
     # purposes) does, and newer versions of opm (as used in both downstream and
     # upstream index image builds) also understands these files. Just copy them
     # into the bundle directory during building.
-    pushd "${REL}/../" > /dev/null 2>&1
+    echo "-- Copy extra metadata in"
+    pushd "${REL}/../"
     cp -r ./deploy/olm-catalog/service-telemetry-operator/tests/ "${WORKING_DIR}"
     cp ./deploy/olm-catalog/service-telemetry-operator/metadata/properties.yaml "${WORKING_DIR}/metadata/"
 }
