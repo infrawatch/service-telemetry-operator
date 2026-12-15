@@ -25,7 +25,7 @@
 
     - name: "Log into the cluster"
       ansible.builtin.import_role:
-        name: rhol_crc
+        name: cifmw.general.rhol_crc
         tasks_from: add_crc_creds.yml
 
     - name: "Gather logs from stf deployment"
