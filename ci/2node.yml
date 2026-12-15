@@ -28,25 +28,25 @@
       vars:
         included_file: "{{ ci_framework_dir }}/group_vars/all.yml"
       ansible.builtin.include_role:
-        name: cifmw_helpers
+        name: cifmw.general.cifmw_helpers
         tasks_from: include_file.yml
 
     - name: Run bootstrap playbook
       ansible.builtin.include_role:
-        name: cifmw_setup
+        name: cifmw.general.cifmw_setup
         tasks_from: bootstrap.yml
 
     - name: Run pre_infra hooks
       vars:
         step: pre_infra
       ansible.builtin.include_role:
-        name: run_hook
+        name: cifmw.general.run_hook
 
     - name: Prepare the platform
       vars:
         step: pre_infra
       ansible.builtin.include_role:
-        name: cifmw_setup
+        name: cifmw.general.cifmw_setup
         tasks_from: infra.yml
 
     - name: Run make targets for setup
