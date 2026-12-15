@@ -1,4 +1,12 @@
 ---
+# Zuul deletes directory symlinks in the executor home before every
+# playbook, so the cifmw collection link made by pre-2node.yml is gone
+# here; recreate it. pre-2node.yml still has to run as its own pre-run:
+# Ansible only searches collection dirs that exist when it starts, and
+# Zuul keeps the directories it leaves behind.
+- name: Make cifmw collection available again
+  ansible.builtin.import_playbook: pre-2node.yml
+
 - name: "Do pre-work to get kubeconfig"
   hosts: controller
   gather_facts: true
