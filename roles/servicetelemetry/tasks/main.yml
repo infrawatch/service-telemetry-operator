@@ -1,4 +1,27 @@
 ---
+# Only reconcile objects in the namespace the operator runs in (OwnNamespace).
+# In a SingleNamespace install the watched namespace differs from the operator
+# namespace, and users with edit/admin in the watched namespace could use
+# ServiceTelemetry objects to act with the operator service account's permissions.
+# See CVE-2026-133354.
+#
+# Do not move the namespace lookup into a variable (set_fact or vars): every
+# ServiceTelemetry spec field is passed to this role as an extra var, which overrides
+# both, so a user could bypass this check. ansible_operator_meta is set by
+# the operator SDK after the spec fields and cannot be overridden.
+- name: Refuse to reconcile ServiceTelemetry objects outside the operator namespace
+  fail:
+    msg: >-
+      ServiceTelemetry {{ ansible_operator_meta.namespace }}/{{ ansible_operator_meta.name }} is not
+      in the operator namespace
+      '{{ lookup('env', 'POD_NAMESPACE') | default(lookup('file', '/var/run/secrets/kubernetes.io/serviceaccount/namespace', errors='ignore'), true) | default('', true) | trim }}'
+      and will not be reconciled. Only the OwnNamespace install mode is supported: install
+      the operator in the same namespace as its OperatorGroup target namespace.
+      See CVE-2026-133354.
+  when: >-
+    (lookup('env', 'POD_NAMESPACE') | default(lookup('file', '/var/run/secrets/kubernetes.io/serviceaccount/namespace', errors='ignore'), true) | default('', true) | trim) in ['', None]
+    or ansible_operator_meta.namespace != (lookup('env', 'POD_NAMESPACE') | default(lookup('file', '/var/run/secrets/kubernetes.io/serviceaccount/namespace', errors='ignore'), true) | default('', true) | trim)
+
 - name: Installing service telemetry
   debug:
     msg: INSTALLING SERVICE TELEMETRY
