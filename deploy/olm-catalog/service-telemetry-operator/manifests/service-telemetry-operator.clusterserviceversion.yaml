@@ -500,6 +500,19 @@ spec:
           - watch
           - update
           - patch
+        # Virtual API group with no CRDs. The Cluster Observability Operator's
+        # authorize-cr-writes admission policy requires the same verb here to
+        # create, update (incl. patch) or delete the monitoring.rhobs kinds.
+        - apiGroups:
+          - authorization.observability.openshift.io
+          resources:
+          - prometheuses
+          - alertmanagers
+          - servicemonitors
+          verbs:
+          - create
+          - update
+          - delete
         - apiGroups:
           - apps
           resourceNames:
